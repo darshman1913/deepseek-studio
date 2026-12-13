@@ -1,0 +1,129 @@
+/* DeepSeek Studio - design tokens.
+   One source of truth for color, type, spacing, radius and motion.
+   Identity: graphite surfaces, restrained blue accent, quiet borders. */
+
+:root {
+  /* spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+
+  /* radius */
+  --r-sm: 5px; --r-md: 7px; --r-lg: 9px; --r-xl: 12px; --r-full: 999px;
+
+  /* typography */
+  --font: "Segoe UI Variable Text", "Segoe UI", Inter, -apple-system, system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: "Cascadia Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --fs-page: 26px; --fs-section: 17px; --fs-dialog: 18px;
+  --fs-base: 13.5px; --fs-nav: 13px; --fs-support: 12.5px; --fs-meta: 11.5px; --fs-mono: 13px;
+
+  /* motion */
+  --e-out: cubic-bezier(.2, .7, .2, 1);
+  --t-hover: 100ms; --t-ctrl: 140ms; --t-pop: 150ms; --t-dialog: 180ms; --t-side: 200ms;
+
+  /* z */
+  --z-titlebar: 100; --z-pop: 400; --z-overlay: 600; --z-toast: 800;
+}
+
+/* ---- dark theme (default) ---- */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141517;
+  --sidebar: #1b1c1f;
+  --surface: #1c1e22;
+  --raised: #222429;
+  --hover: #292c32;
+  --selected: #30343d;
+  --border: #30343b;
+  --border-strong: #414650;
+  --text: #f0f0f3;
+  --text-2: #a0a3ad;
+  --text-muted: #858995;
+  --accent: #6689e8;
+  --accent-hover: #7a99ec;
+  --accent-soft: rgba(102, 137, 232, .14);
+  --accent-ring: rgba(102, 137, 232, .35);
+  --success: #64bd91;
+  --warning: #d6ae65;
+  --danger: #e17878;
+  --success-soft: rgba(100, 189, 145, .13);
+  --warning-soft: rgba(214, 174, 101, .14);
+  --danger-soft: rgba(225, 120, 120, .13);
+  --shadow-pop: 0 12px 32px -12px rgba(0, 0, 0, .55), 0 2px 8px -4px rgba(0, 0, 0, .5);
+  --shadow-dialog: 0 24px 64px -16px rgba(0, 0, 0, .6);
+  --scrollbar: #3a3e46;
+  --scrollbar-hover: #4a4f59;
+  --titlebar: #1b1c1f;
+}
+
+/* ---- light theme (designed, not inverted) ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --sidebar: #ececef;
+  --surface: #fbfbfc;
+  --raised: #ffffff;
+  --hover: #f0f0f2;
+  --selected: #e4e7ee;
+  --border: #e0e1e5;
+  --border-strong: #cdced4;
+  --text: #1e2024;
+  --text-2: #5a5e67;
+  --text-muted: #80838c;
+  --accent: #3f66d6;
+  --accent-hover: #3559c8;
+  --accent-soft: rgba(63, 102, 214, .1);
+  --accent-ring: rgba(63, 102, 214, .3);
+  --success: #2f9e6b;
+  --warning: #b8872f;
+  --danger: #cc5252;
+  --success-soft: rgba(47, 158, 107, .1);
+  --warning-soft: rgba(184, 135, 47, .1);
+  --danger-soft: rgba(204, 82, 82, .1);
+  --shadow-pop: 0 12px 28px -14px rgba(20, 22, 28, .22), 0 2px 6px -3px rgba(20, 22, 28, .14);
+  --shadow-dialog: 0 24px 60px -18px rgba(20, 22, 28, .3);
+  --scrollbar: #cccdd3;
+  --scrollbar-hover: #b4b6be;
+  --titlebar: #f4f4f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.006em;
+  user-select: none;
+  cursor: default;
+}
+
+/* numeric alignment for changing values */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* focus ring: visible, consistent, keyboard-driven */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; border-radius: var(--r-sm); }
+
+/* custom scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: var(--r-full); border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); background-clip: content-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+::selection { background: var(--accent-soft); }
+
+/* allow text selection where it matters */
+.selectable, input, textarea, .mono, code, pre { user-select: text; cursor: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+:root[data-reduce-motion="true"] * { animation-duration: .001ms !important; transition-duration: .001ms !important; }

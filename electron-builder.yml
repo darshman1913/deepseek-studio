@@ -1,0 +1,44 @@
+appId: com.deepseekstudio.app
+productName: DeepSeek Studio
+# node-pty ships ABI-stable N-API prebuilds; never rebuild native deps from source.
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!scripts/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!vite.web.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,CHANGELOG.md,README.md,PROGRESS.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!web.log'
+  - '!electron-run.log'
+asarUnpack:
+  - '**/node_modules/@homebridge/node-pty-prebuilt-multiarch/**'
+# Orchestra MCP server: a standalone .mjs run by a separate Node process, so it
+# must live unpacked on disk (resolved at runtime via process.resourcesPath).
+extraResources:
+  - from: resources
+    to: .
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DeepSeek Studio
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}

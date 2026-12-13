@@ -19,7 +19,7 @@ DeepSeek Studio runs the Claude Code CLI as its agent engine and routes it — t
 > **Unofficial and independent.** DeepSeek Studio is not affiliated with, endorsed by, or sponsored by Venice.ai, DeepSeek, or Anthropic. It reaches Venice through an unofficial community proxy, which may be against Venice's Terms of Service. Read the [Disclaimer](#disclaimer) before you use it.
 
 <div align="center">
-  <img src="assets/screenshots/overview.jpg" alt="DeepSeek Studio — overview" width="820">
+  <img src="assets/screenshots/overview.png" alt="DeepSeek Studio — overview" width="820">
 </div>
 
 ## Overview
@@ -81,11 +81,11 @@ A full component diagram and request walkthrough live in [docs/architecture.md](
 
 | Overview | Models |
 | --- | --- |
-| ![Overview](assets/screenshots/overview.jpg) | ![Models](assets/screenshots/models.jpg) |
+| ![Overview](assets/screenshots/overview.png) | ![Models](assets/screenshots/models.png) |
 
 | A Studio session | Settings |
 | --- | --- |
-| ![Session](assets/screenshots/session.jpg) | ![Settings](assets/screenshots/settings.jpg) |
+| ![Session](assets/screenshots/session.png) | ![Settings](assets/screenshots/settings.png) |
 
 ## Installation
 
